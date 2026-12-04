@@ -1,0 +1,20 @@
+# Local user settings, emulator profiles and troubleshooting data.
+/VC2-Settings.ini
+/VC2-errors.log
+/ULES01417_ppsspp.ini
+/*.lnk
+/backup-*/
+/research/
+/dist/
+/design-preview/
+/tests/*.log
+/tests/*.out.txt
+/tests/*.err.txt
+/tests/*-output.txt
+/tests/*stdout*
+/tests/*stderr*
+__pycache__/
+*.tmp
+*.vc2-tmp-*
+*.vc2-backup-*
+# Keep VC2-Controls.exe in the repository so Download ZIP is runnable.
