@@ -12,15 +12,17 @@
 
 | Download | Contents |
 | --- | --- |
-| [Windows x64 portable ZIP](https://github.com/Crispanion/valkyria-chronicles-2-mouse-keyboard-controls-ppsspp/releases/latest/download/VC2-Controls-windows-x64.zip) | Ready-to-run EXE, application modules, build script, both guides and runtime notices/source |
+| [Download VC2-Controls.exe](https://github.com/Crispanion/valkyria-chronicles-2-mouse-keyboard-controls-ppsspp/releases/latest/download/VC2-Controls.exe) | Ready-to-run Windows x64 application; no installation or AutoHotkey required |
 | [Source code ZIP — v1.0.0](https://github.com/Crispanion/valkyria-chronicles-2-mouse-keyboard-controls-ppsspp/releases/download/v1.0.0/VC2-Controls-v1.0.0-source.zip) | Application source, tests and fixtures, packaging scripts, documentation, icon and corresponding runtime source |
 | [Releases and checksums](https://github.com/Crispanion/valkyria-chronicles-2-mouse-keyboard-controls-ppsspp/releases) | Release notes, assets and SHA-256 checksums |
 
-You can also use GitHub's **Code → Download ZIP**: the repository includes `VC2-Controls.exe`. Extract the ZIP before running it. No installer is needed. PPSSPP, the game image, saves and translation patches are **not included**.
+The repository keeps the EXE separately and **all application source, tests and build files in one archive**, `VC2-Controls-v1.0.0-source.zip`. You do not need to extract the source archive to use the program. Both language guides remain readable on GitHub.
+
+You can also use **Code → Download ZIP** to download this small set of top-level files, then extract it and run `VC2-Controls.exe`. PPSSPP, the game image, saves and translation patches are **not included**.
 
 ## First-time setup
 
-1. Extract the portable archive into a writable folder, for example inside Documents. Keep the files together. Do not run directly from inside the ZIP or use a protected system directory.
+1. Download `VC2-Controls.exe` into a writable folder, for example inside Documents, and run it. If you downloaded the whole repository ZIP instead, extract it first. Do not use a protected system directory. The source archive is optional for running the program.
 2. Install or extract PPSSPP separately. Two exact 1.20.4 x64 executables are recognized, as listed below. The [official 1.20.4 Windows x64 download](https://github.com/hrydgard/ppsspp/releases/download/v1.20.4/PPSSPP-v1.20.4-Windows-x64.zip) has a verified binary layout, but has **not** received the same gameplay testing as the original installation.
 3. Start PPSSPP once so it creates its configuration files. Locate its Memory Stick through **Settings → System → PSP Memory Stick → Show Memory Stick folder**, or the Windows **File → Open Memory Stick...** command. Open `PSP\SYSTEM` inside that folder, then **close PPSSPP**.
 4. Run `VC2-Controls.exe`. Click **Set up PPSSPP** and select `ppsspp.ini` in that `PSP\SYSTEM` folder. An existing `ULES01417_ppsspp.ini` there can also be selected.
@@ -169,10 +171,12 @@ To remove the application, exit it and remove its extracted folder. To undo emul
 
 ## Source, build and developer checks
 
-Developers rebuilding the EXE need **AutoHotkey 2.0.21 x64** and **Ahk2Exe**. End users do not. Matching runtime source and notices are included; see [third-party components](THIRD-PARTY-NOTICES.md).
+Download and extract **VC2-Controls-v1.0.0-source.zip**, then open PowerShell in its extracted `VC2-Controls-v1.0.0-source` folder. This archive contains all application modules, test fixtures, packaging scripts and matching runtime source. They are intentionally not listed individually in the main repository.
+
+Developers rebuilding the EXE need **AutoHotkey 2.0.21 x64** and **Ahk2Exe**. End users do not. Matching runtime source and notices are included in the archive; see [third-party components](THIRD-PARTY-NOTICES.md).
 
 ```powershell
-# From the extracted source/repository:
+# From the extracted VC2-Controls-v1.0.0-source folder:
 .\build.ps1
 # Nonstandard build tool locations:
 .\build.ps1 -Compiler 'C:\Tools\Ahk2Exe.exe' -Runtime 'C:\Tools\AutoHotkey64.exe'
